@@ -8,7 +8,7 @@ export function ProjectCover({ p, className = '' }: { p: Project; className?: st
     <div className={`relative overflow-hidden ${className}`}
       style={p.image ? undefined : { background: `radial-gradient(circle at 20% 20%, hsl(${p.hue} 80% 55% / .55), transparent 55%), radial-gradient(circle at 85% 80%, hsl(${p.hue + 40} 70% 45% / .5), transparent 50%), hsl(0 0% 8%)` }}>
       {p.image ? (
-        <img src={p.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`${import.meta.env.BASE_URL}${p.image.replace(/^\/+/, '')}`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : (
         <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:32px_32px]" />
       )}

@@ -31,7 +31,7 @@ function Home() {
 export default function App() {
   const { dark, toggle } = useTheme();
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollTop />
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.12),transparent_55%)]" />
       <NavRail dark={dark} toggle={toggle} />

@@ -23,7 +23,7 @@ export function Testimonials() {
               <p className="text-xl font-medium leading-relaxed md:text-2xl">{testimonial.quote}</p>
               <div className="mt-6 flex items-center gap-3">
                 <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-primary/15 font-bold text-primary">
-                  {testimonial.photo ? <img src={testimonial.photo} alt={testimonial.name} className="h-full w-full object-cover" /> : testimonial.initials}
+                  {testimonial.photo ? <img src={`${import.meta.env.BASE_URL}${testimonial.photo.replace(/^\/+/, '')}`} alt={testimonial.name} className="h-full w-full object-cover" /> : testimonial.initials}
                 </div>
                 <div><p className="font-semibold">{testimonial.name}</p><p className="text-sm text-muted-foreground">{testimonial.role}</p></div>
               </div>

@@ -23,7 +23,7 @@ function RotatingRole() {
 export default function ProfileCard() {
   return (
     <aside className="overflow-hidden rounded-3xl bg-neutral-950 text-white shadow-2xl ring-1 ring-white/10">
-      <img src="/junaid-akhtar.jpg" alt="Junaid Akhtar" className="aspect-[3/4] w-full object-cover" />
+      <img src={`${import.meta.env.BASE_URL}junaid-akhtar.jpg`} alt="Junaid Akhtar" className="aspect-[3/4] w-full object-cover" />
       <div className="space-y-4 p-6">
         <h3 className="text-2xl font-semibold tracking-tight">Hey, I’m <RotatingRole /></h3>
         <p className="text-sm leading-relaxed text-white/60">{profile.intro}</p>
