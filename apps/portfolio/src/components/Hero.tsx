@@ -79,7 +79,7 @@ export default function Hero() {
             </linearGradient>
           </defs>
           <motion.path
-            d="M 20 142 C 132 191 199 82 326 105 C 386 115 423 136 462 166 C 507 201 524 232 500 259 C 473 289 426 292 389 273 C 347 252 337 215 361 183 C 386 150 431 136 475 141 C 545 142 605 156 700 127"
+            d="M 20 142 C 132 191 199 82 326 105 C 370 113 405 125 430 125 C 474 125 510 161 510 205 C 510 249 474 285 430 285 C 386 285 350 249 350 205 C 350 161 386 125 430 125 C 475 125 515 140 545 140 C 590 140 650 150 700 127"
             fill="none"
             stroke="url(#hero-ribbon-gradient)"
             strokeWidth="42"
@@ -89,7 +89,7 @@ export default function Hero() {
             transition={{ duration: 2.4, delay: 0.35, ease: 'easeInOut' }}
           />
         </motion.svg>
-        <div className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute left-[60%] top-[60%] -translate-x-1/2 -translate-y-1/2 md:top-[66%]">
           <RotatingBadge />
         </div>
       </div>
