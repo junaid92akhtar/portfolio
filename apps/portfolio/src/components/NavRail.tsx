@@ -79,6 +79,20 @@ export default function NavRail({ dark, toggle, palette, selectPalette }: {
       <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs text-background opacity-0 transition group-hover:opacity-100">{label}</span>
     </a>
   ));
+  const mobileLinks = navItems.map(({ id, label, icon: Icon }) => (
+    <a
+      key={id}
+      href={`#${id}`}
+      onClick={() => setOpen(false)}
+      className={cn(
+        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground',
+        active === id && 'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground',
+      )}
+    >
+      <Icon className="h-4 w-4" />
+      <span>{label}</span>
+    </a>
+  ));
   return (
     <>
       <button
@@ -98,11 +112,31 @@ export default function NavRail({ dark, toggle, palette, selectPalette }: {
       <div className="fixed right-4 top-4 z-50 flex gap-2 lg:hidden">
         <button onClick={() => setConfigurationOpen(true)} className="grid h-11 w-11 place-items-center rounded-full border bg-card shadow" aria-label="Open configuration"><Settings2 className="h-4 w-4" /></button>
         <button onClick={toggle} className="grid h-11 w-11 place-items-center rounded-full border bg-card shadow" aria-label="Toggle theme">{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
-        <button onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center rounded-full border bg-card shadow" aria-label="Menu">{open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}</button>
+        <button
+          onClick={() => setOpen((o) => !o)}
+          className="grid h-11 w-11 place-items-center rounded-full border bg-card shadow"
+          aria-label={open ? 'Close menu' : 'Menu'}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
-      {open && (
-        <div className="fixed right-4 top-[4.25rem] z-50 flex flex-col gap-1 rounded-3xl border bg-card p-1.5 shadow-xl lg:hidden">{links}</div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="fixed right-4 top-[4.25rem] z-50 flex w-56 origin-top-right flex-col gap-1 rounded-3xl border bg-card p-2 shadow-xl lg:hidden"
+          >
+            {mobileLinks}
+          </motion.nav>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {configurationOpen && (
           <motion.div
