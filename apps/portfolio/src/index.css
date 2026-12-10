@@ -88,6 +88,198 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 142 100% 44%;
   }
+
+  :root[data-palette='silver-dawn'] {
+    --background: 210 25% 96%;
+    --foreground: 220 15% 11%;
+    --muted: 210 17% 91%;
+    --muted-foreground: 220 9% 42%;
+    --border: 210 13% 84%;
+    --input: 210 13% 84%;
+    --card: 210 30% 99%;
+    --card-foreground: 220 15% 11%;
+    --primary: 213 59% 42%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 210 18% 91%;
+    --accent-foreground: 220 15% 11%;
+    --ring: 213 59% 42%;
+  }
+
+  :root.dark[data-palette='silver-dawn'] {
+    --background: 220 15% 7%;
+    --foreground: 210 25% 96%;
+    --muted: 220 10% 14%;
+    --muted-foreground: 215 10% 65%;
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --card: 220 13% 9%;
+    --card-foreground: 210 25% 96%;
+    --primary: 213 70% 70%;
+    --primary-foreground: 220 20% 8%;
+    --accent: 220 10% 15%;
+    --accent-foreground: 210 25% 96%;
+    --ring: 213 70% 70%;
+  }
+
+  :root[data-palette='lavender-stone'] {
+    --background: 260 22% 96%;
+    --foreground: 255 16% 12%;
+    --muted: 258 16% 91%;
+    --muted-foreground: 255 9% 43%;
+    --border: 258 13% 84%;
+    --input: 258 13% 84%;
+    --card: 260 30% 99%;
+    --card-foreground: 255 16% 12%;
+    --primary: 265 48% 52%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 258 16% 91%;
+    --accent-foreground: 255 16% 12%;
+    --ring: 265 48% 52%;
+  }
+
+  :root.dark[data-palette='lavender-stone'] {
+    --background: 260 14% 7%;
+    --foreground: 260 20% 96%;
+    --muted: 260 12% 14%;
+    --muted-foreground: 260 10% 66%;
+    --border: 260 10% 19%;
+    --input: 260 10% 19%;
+    --card: 260 13% 9%;
+    --card-foreground: 260 20% 96%;
+    --primary: 265 65% 75%;
+    --primary-foreground: 260 20% 9%;
+    --accent: 260 12% 15%;
+    --accent-foreground: 260 20% 96%;
+    --ring: 265 65% 75%;
+  }
+
+  :root[data-palette='ocean-breeze'] {
+    --background: 170 24% 96%;
+    --foreground: 180 16% 11%;
+    --muted: 172 16% 90%;
+    --muted-foreground: 180 9% 41%;
+    --border: 172 13% 83%;
+    --input: 172 13% 83%;
+    --card: 170 30% 99%;
+    --card-foreground: 180 16% 11%;
+    --primary: 172 55% 37%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 172 16% 90%;
+    --accent-foreground: 180 16% 11%;
+    --ring: 172 55% 37%;
+  }
+
+  :root.dark[data-palette='ocean-breeze'] {
+    --background: 176 18% 7%;
+    --foreground: 170 24% 96%;
+    --muted: 176 12% 14%;
+    --muted-foreground: 174 10% 65%;
+    --border: 176 10% 19%;
+    --input: 176 10% 19%;
+    --card: 176 15% 9%;
+    --card-foreground: 170 24% 96%;
+    --primary: 170 65% 62%;
+    --primary-foreground: 176 20% 8%;
+    --accent: 176 12% 15%;
+    --accent-foreground: 170 24% 96%;
+    --ring: 170 65% 62%;
+  }
+
+  :root[data-palette='midnight-fade'] {
+    --background: 225 22% 96%;
+    --foreground: 225 16% 11%;
+    --muted: 225 15% 90%;
+    --muted-foreground: 225 9% 42%;
+    --border: 225 12% 83%;
+    --input: 225 12% 83%;
+    --card: 225 28% 99%;
+    --card-foreground: 225 16% 11%;
+    --primary: 221 55% 46%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 225 15% 90%;
+    --accent-foreground: 225 16% 11%;
+    --ring: 221 55% 46%;
+  }
+
+  :root.dark[data-palette='midnight-fade'] {
+    --background: 225 18% 6%;
+    --foreground: 220 20% 96%;
+    --muted: 225 13% 13%;
+    --muted-foreground: 220 10% 64%;
+    --border: 225 10% 18%;
+    --input: 225 10% 18%;
+    --card: 225 15% 8%;
+    --card-foreground: 220 20% 96%;
+    --primary: 221 82% 68%;
+    --primary-foreground: 225 25% 8%;
+    --accent: 225 13% 14%;
+    --accent-foreground: 220 20% 96%;
+    --ring: 221 82% 68%;
+  }
+
+  :root[data-palette='charcoal-mist'] {
+    --background: 220 8% 96%;
+    --foreground: 220 8% 11%;
+    --muted: 220 6% 90%;
+    --muted-foreground: 220 5% 42%;
+    --border: 220 6% 83%;
+    --input: 220 6% 83%;
+    --card: 220 12% 99%;
+    --card-foreground: 220 8% 11%;
+    --primary: 215 8% 34%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 220 6% 90%;
+    --accent-foreground: 220 8% 11%;
+    --ring: 215 8% 34%;
+  }
+
+  :root.dark[data-palette='charcoal-mist'] {
+    --background: 220 7% 8%;
+    --foreground: 220 8% 94%;
+    --muted: 220 6% 14%;
+    --muted-foreground: 220 5% 64%;
+    --border: 220 5% 19%;
+    --input: 220 5% 19%;
+    --card: 220 6% 10%;
+    --card-foreground: 220 8% 94%;
+    --primary: 210 8% 76%;
+    --primary-foreground: 220 8% 10%;
+    --accent: 220 6% 15%;
+    --accent-foreground: 220 8% 94%;
+    --ring: 210 8% 76%;
+  }
+
+  :root[data-palette='forest-shadow'] {
+    --background: 145 22% 96%;
+    --foreground: 150 15% 10%;
+    --muted: 145 15% 90%;
+    --muted-foreground: 150 8% 41%;
+    --border: 145 12% 82%;
+    --input: 145 12% 82%;
+    --card: 145 28% 99%;
+    --card-foreground: 150 15% 10%;
+    --primary: 148 53% 34%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 145 15% 90%;
+    --accent-foreground: 150 15% 10%;
+    --ring: 148 53% 34%;
+  }
+
+  :root.dark[data-palette='forest-shadow'] {
+    --background: 150 17% 6%;
+    --foreground: 145 20% 95%;
+    --muted: 150 12% 13%;
+    --muted-foreground: 145 9% 64%;
+    --border: 150 9% 18%;
+    --input: 150 9% 18%;
+    --card: 150 14% 8%;
+    --card-foreground: 145 20% 95%;
+    --primary: 145 65% 49%;
+    --primary-foreground: 150 20% 7%;
+    --accent: 150 12% 14%;
+    --accent-foreground: 145 20% 95%;
+    --ring: 145 65% 49%;
+  }
 }
 
 @layer base {
