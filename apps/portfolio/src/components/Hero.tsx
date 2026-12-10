@@ -39,8 +39,14 @@ export default function Hero() {
       <Reveal>
         <div className="mb-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{profile.initials}</div>
-          <div><p className="text-sm font-semibold">{profile.name}</p><p className="text-xs text-muted-foreground">{profile.title}</p></div>
+            <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-white/15 bg-card">
+              <img
+                src={`${import.meta.env.BASE_URL}junaid-akhtar.jpg`}
+                alt={profile.name}
+                className="h-full w-full object-cover object-[50%_20%]"
+              />
+            </div>
+            <div><p className="text-sm font-semibold">{profile.name}</p><p className="text-xs text-muted-foreground">{profile.title}</p></div>
           </div>
           <Clock />
         </div>
