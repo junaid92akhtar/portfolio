@@ -19,12 +19,16 @@ function RotatingBadge() {
   const text = 'web developer - graphic designer - ';
   return (
     <div aria-label="Web Developer and Graphic Designer" className="relative h-32 w-32 shrink-0 rounded-full border border-white/15 bg-neutral-950/90 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md">
-      <div className="absolute inset-0 animate-spin-slow">
+      <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '12s' }}>
         {text.split('').map((c, i) => (
           <span key={i} className="absolute left-1/2 top-0 h-16 origin-bottom text-[10px] font-semibold uppercase text-white/85" style={{ transform: `translateX(-50%) rotate(${(360 / text.length) * i}deg)` }}>{c}</span>
         ))}
       </div>
-      <div className="absolute inset-9 grid place-items-center rounded-full border border-white/10 bg-primary text-xl text-primary-foreground">✦</div>
+      <svg viewBox="0 0 56 56" aria-hidden="true" className="absolute inset-9 h-14 w-14 text-white/85">
+        <ellipse cx="28" cy="28" rx="8" ry="19" fill="none" stroke="currentColor" strokeWidth="1.1" />
+        <ellipse cx="28" cy="28" rx="8" ry="19" fill="none" stroke="currentColor" strokeWidth="1.1" transform="rotate(22 28 28)" />
+        <ellipse cx="28" cy="28" rx="8" ry="19" fill="none" stroke="currentColor" strokeWidth="1.1" transform="rotate(-22 28 28)" />
+      </svg>
     </div>
   );
 }
