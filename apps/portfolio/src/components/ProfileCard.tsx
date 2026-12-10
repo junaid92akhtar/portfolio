@@ -1,8 +1,27 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, projects, type Project } from '../data';
+
+function SocialLinks() {
+  const linkClass = 'grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/65 transition hover:-translate-y-0.5 hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-300';
+
+  return (
+    <div className="flex items-center gap-2 border-t border-white/10 pt-4" aria-label="Social media links">
+      <span className="mr-auto text-[10px] font-medium uppercase tracking-[0.16em] text-white/40">Find me</span>
+      <a href="https://www.instagram.com/junduuu__k/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className={linkClass}>
+        <Instagram className="h-4 w-4" />
+      </a>
+      <a href="https://www.pinterest.com/junaid92akhtar/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest" className={linkClass}>
+        <span className="font-serif text-base font-bold leading-none">P</span>
+      </a>
+      <a href="https://github.com/junaid92akhtar" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={linkClass}>
+        <Github className="h-4 w-4" />
+      </a>
+    </div>
+  );
+}
 
 function RotatingRole() {
   const [i, setI] = useState(0);
@@ -79,6 +98,7 @@ function ProjectPreview({ project }: { project: Project }) {
             </Link>
             <span className="text-xs text-white/45">Scroll to explore</span>
           </div>
+          <SocialLinks />
         </div>
       </div>
     </motion.aside>
@@ -131,6 +151,7 @@ function PersonalPreview() {
             View my work <ArrowUpRight className="h-4 w-4 transition group-hover:rotate-45" />
           </a>
         </div>
+        <SocialLinks />
       </div>
     </motion.aside>
   );
