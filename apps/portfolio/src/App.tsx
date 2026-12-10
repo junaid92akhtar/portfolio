@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from '@project/components/ui/sonner';
 import NavRail, { useTheme } from './components/NavRail';
@@ -8,6 +8,7 @@ import { About, Experience } from './components/AboutExperience';
 import { Services, Tech, Work } from './components/Sections';
 import { Contact, Footer, Testimonials } from './components/Closing';
 import { ProjectDetailPage, ProjectsPage } from './pages/Projects';
+import type { Project } from './data';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -16,12 +17,14 @@ function ScrollTop() {
 }
 
 function Home() {
+  const [activeWorkProject, setActiveWorkProject] = useState<Project | null>(null);
+
   return (
     <div className="mx-auto max-w-[1320px] px-5 lg:pr-24">
       <div className="grid gap-10 lg:grid-cols-[380px_1fr] xl:gap-16">
-        <div className="pt-20 lg:sticky lg:top-6 lg:h-fit lg:pt-6"><ProfileCard /></div>
+        <div className="pt-20 lg:sticky lg:top-6 lg:h-fit lg:pt-6"><ProfileCard project={activeWorkProject} /></div>
         <main className="min-w-0">
-          <Hero /><About /><Experience /><Work /><Services /><Tech /><Testimonials /><Contact /><Footer />
+          <Hero /><About /><Experience /><Work onActiveProject={setActiveWorkProject} /><Services /><Tech /><Testimonials /><Contact /><Footer />
         </main>
       </div>
     </div>

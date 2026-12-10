@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import { profile } from '../data';
+import { Link } from 'react-router-dom';
+import { profile, projects, type Project } from '../data';
 
 function RotatingRole() {
   const [i, setI] = useState(0);
@@ -20,11 +21,77 @@ function RotatingRole() {
   );
 }
 
-export default function ProfileCard() {
+function ProjectPreview({ project }: { project: Project }) {
+  const index = projects.findIndex((item) => item.slug === project.slug);
+
   return (
     <motion.aside
+      key={project.slug}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex min-h-[560px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-neutral-950 text-white shadow-[0_24px_80px_-32px_rgba(0,0,0,0.95)] lg:min-h-[calc(100vh-3rem)]"
+    >
+      {project.image ? (
+        <img
+          src={`${import.meta.env.BASE_URL}${project.image.replace(/^\/+/, '')}`}
+          alt=""
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-xl"
+        />
+      ) : (
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{ background: `radial-gradient(circle at 20% 20%, hsl(${project.hue} 80% 55% / .65), transparent 55%), radial-gradient(circle at 85% 80%, hsl(${project.hue + 40} 70% 45% / .55), transparent 50%)` }}
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-neutral-950/60 to-neutral-950/95" />
+
+      <div className="relative flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            Work Highlights
+          </span>
+          <span className="text-xs font-medium tabular-nums text-white/55">
+            {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        <div className="mt-12 space-y-4">
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-emerald-300/85">{project.type} · {project.year}</p>
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{project.title}</h2>
+          <p className="max-w-sm text-sm leading-relaxed text-white/70">{project.desc}</p>
+        </div>
+
+        <div className="mt-auto space-y-6 pt-10">
+          <div className="flex flex-wrap gap-2">
+            {project.tags.slice(0, 7).map((tag) => (
+              <span key={tag} className="rounded-full border border-white/10 bg-black/30 px-3 py-1.5 text-xs text-white/75 backdrop-blur-sm">{tag}</span>
+            ))}
+          </div>
+          <div className="flex items-center justify-between border-t border-white/10 pt-5">
+            <Link to={`/projects/${project.slug}`} className="group inline-flex items-center gap-3 text-sm font-semibold text-white transition hover:text-emerald-300">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-neutral-950 transition group-hover:bg-emerald-400">
+                <ArrowUpRight className="h-4 w-4 transition group-hover:rotate-45" />
+              </span>
+              View Project
+            </Link>
+            <span className="text-xs text-white/45">Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+    </motion.aside>
+  );
+}
+
+function PersonalPreview() {
+  return (
+    <motion.aside
+      key="personal-profile"
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -4 }}
       className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-neutral-950 text-white shadow-[0_24px_80px_-32px_rgba(0,0,0,0.95)] transition-shadow duration-500 hover:border-white/20 hover:shadow-[0_28px_90px_-28px_rgba(52,211,153,0.22)]"
@@ -66,5 +133,13 @@ export default function ProfileCard() {
         </div>
       </div>
     </motion.aside>
+  );
+}
+
+export default function ProfileCard({ project }: { project: Project | null }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {project ? <ProjectPreview key={project.slug} project={project} /> : <PersonalPreview key="personal-profile" />}
+    </AnimatePresence>
   );
 }

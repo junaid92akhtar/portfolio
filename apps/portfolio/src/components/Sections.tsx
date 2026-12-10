@@ -6,7 +6,7 @@ import { projects, services, tech } from '../data';
 import ProjectCard from './ProjectCard';
 import { Reveal, SectionTag, SectionTitle } from './ui-bits';
 
-export function Work() {
+export function Work({ onActiveProject }: { onActiveProject?: (project: (typeof projects)[number] | null) => void }) {
   const [activeProject, setActiveProject] = useState(0);
   const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -33,6 +33,22 @@ export function Work() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const section = document.getElementById('work');
+    if (!section || !onActiveProject) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) onActiveProject(null);
+        else onActiveProject(projects[activeProject] ?? null);
+      },
+      { rootMargin: '-12% 0px -18% 0px' },
+    );
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, [activeProject, onActiveProject]);
 
   return (
     <section id="work" className="py-16">
