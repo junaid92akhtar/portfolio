@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Layers, Plus, Sparkles, Wrench } from 'lucide-react';
@@ -7,12 +7,55 @@ import ProjectCard from './ProjectCard';
 import { Reveal, SectionTag, SectionTitle } from './ui-bits';
 
 export function Work() {
+  const [activeProject, setActiveProject] = useState(0);
+  const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const visibleProjects = new Set<number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = projectRefs.current.findIndex((element) => element === entry.target);
+          if (index === -1) return;
+          if (entry.isIntersecting) visibleProjects.add(index);
+          else visibleProjects.delete(index);
+        });
+
+        const activeIndex = Array.from(visibleProjects).sort((a, b) => b - a)[0];
+        if (typeof activeIndex === 'number') setActiveProject(activeIndex);
+      },
+      { rootMargin: '-24% 0px -40% 0px', threshold: [0.15, 0.35, 0.55] },
+    );
+
+    projectRefs.current.forEach((element) => {
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="work" className="py-16">
       <SectionTag icon={Sparkles} label="Work Highlights" />
-      <div className="space-y-8">
+      <div className="relative space-y-8">
         {projects.map((p, i) => (
-          <div key={p.slug} className="md:sticky" style={{ top: `${2 + i * 1.5}rem` }}><ProjectCard p={p} index={i} total={projects.length} /></div>
+          <div
+            key={p.slug}
+            ref={(element) => { projectRefs.current[i] = element; }}
+            className="md:sticky"
+            style={{ top: '2rem', zIndex: i + 1 }}
+          >
+            <motion.div
+              animate={{
+                opacity: activeProject === i ? 1 : 0.72,
+                scale: activeProject === i ? 1 : 0.985,
+              }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="origin-center"
+            >
+              <ProjectCard p={p} index={i} total={projects.length} active={activeProject === i} />
+            </motion.div>
+          </div>
         ))}
       </div>
       <div className="mt-10 flex justify-center">

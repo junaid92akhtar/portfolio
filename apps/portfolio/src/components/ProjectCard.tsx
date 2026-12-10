@@ -18,10 +18,18 @@ export function ProjectCover({ p, className = '' }: { p: Project; className?: st
   );
 }
 
-export default function ProjectCard({ p, index, total }: { p: Project; index: number; total: number }) {
+export default function ProjectCard({ p, index, total, active = false }: { p: Project; index: number; total: number; active?: boolean }) {
   return (
     <Reveal>
-      <Link to={`/projects/${p.slug}`} className="group block overflow-hidden rounded-3xl bg-neutral-950 text-white ring-1 ring-white/10 transition hover:-translate-y-1 hover:shadow-2xl">
+      <Link
+        to={`/projects/${p.slug}`}
+        aria-current={active ? 'true' : undefined}
+        className={`group block overflow-hidden rounded-3xl bg-neutral-950 text-white ring-1 transition duration-500 ${
+          active
+            ? 'ring-emerald-400/45 shadow-[0_24px_80px_-32px_rgba(52,211,153,0.28)]'
+            : 'ring-white/10 shadow-xl'
+        } hover:-translate-y-1 hover:shadow-2xl`}
+      >
         <ProjectCover p={p} className="aspect-[16/9] transition duration-700 group-hover:scale-[1.02]" />
         <div className="space-y-4 p-6">
           <p className="text-xs font-medium text-white/50">{p.type} · {p.year}</p>
