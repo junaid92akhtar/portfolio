@@ -24,9 +24,10 @@ function Home() {
       <div className="grid gap-10 lg:grid-cols-[380px_1fr] xl:gap-56">
         <div className="pt-20 lg:sticky lg:top-6 lg:h-fit lg:pt-6"><ProfileCard project={activeWorkProject} /></div>
         <main className="min-w-0">
-          <Hero /><About /><Experience /><Work onActiveProject={setActiveWorkProject} /><Services /><Tech /><Testimonials /><Contact /><Footer />
+          <Hero /><About /><Experience /><Work onActiveProject={setActiveWorkProject} /><Services /><Tech /><Testimonials /><Contact />
         </main>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -115,11 +115,21 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="border-t py-16">
-      <p className="font-serif-display text-[22vw] leading-none tracking-tight text-foreground/90 lg:text-[11vw]">{profile.short}</p>
-      <div className="mt-8 flex items-end justify-between text-sm text-muted-foreground">
-        <p>All rights reserved<br />© {new Date().getFullYear()} {profile.name}</p>
-        <a href="#home" className="hover:text-foreground">Back to top ↑</a>
+    <footer className="relative mt-12 min-h-[300px] overflow-hidden border-t py-10 md:mt-20 md:min-h-[440px] md:py-14">
+      <a href="#home" className="relative z-10 inline-block text-[clamp(5rem,15vw,13rem)] font-medium leading-[0.82] tracking-[-0.075em] text-foreground">
+        {profile.short}
+      </a>
+      <div className="relative mt-12 flex min-h-[110px] items-end justify-between gap-6 md:mt-16 md:min-h-[160px]">
+        <p className="relative z-10 shrink-0 pb-1 text-xs font-semibold leading-relaxed text-muted-foreground md:text-sm">
+          All rights reserved<br />© {new Date().getFullYear()} {profile.name}
+        </p>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 whitespace-nowrap text-[clamp(5rem,17vw,14rem)] font-medium leading-[0.78] tracking-[-0.075em] text-transparent"
+          style={{ WebkitTextStroke: '1px hsl(var(--foreground) / 0.42)' }}
+        >
+          portfolio
+        </span>
       </div>
     </footer>
   );
