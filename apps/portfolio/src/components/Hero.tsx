@@ -79,14 +79,14 @@ export default function Hero() {
             </linearGradient>
           </defs>
           <motion.path
-            d="M 20 142 C 132 191 199 82 326 105 C 385 116 418 151 482 143 C 515 139 532 155 533 181 C 535 222 509 262 478 278 C 448 294 405 285 383 264 C 360 242 374 212 397 188 C 419 165 447 149 480 144 C 553 134 620 153 700 127"
+            d="M 20 142 C 132 191 199 82 326 105 C 386 115 423 136 462 166 C 507 201 524 232 500 259 C 473 289 426 292 389 273 C 347 252 337 215 361 183 C 386 150 431 136 475 141 C 545 142 605 156 700 127"
             fill="none"
             stroke="url(#hero-ribbon-gradient)"
             strokeWidth="42"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.45, delay: 0.35, ease: 'easeInOut' }}
+            transition={{ duration: 2.4, delay: 0.35, ease: 'easeInOut' }}
           />
         </motion.svg>
         <div className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2">
