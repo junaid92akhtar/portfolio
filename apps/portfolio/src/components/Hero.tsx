@@ -19,7 +19,7 @@ function RotatingBadge() {
   const text = 'web developer - graphic designer - ';
   return (
     <div aria-label="Web Developer and Graphic Designer" className="relative h-32 w-32 shrink-0 rounded-full border border-white/15 bg-neutral-950/90 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md">
-      <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '12s' }}>
+      <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '20s' }}>
         {text.split('').map((c, i) => (
           <span key={i} className="absolute left-1/2 top-0 h-16 origin-bottom text-[10px] font-semibold uppercase text-white/85" style={{ transform: `translateX(-50%) rotate(${(360 / text.length) * i}deg)` }}>{c}</span>
         ))}
@@ -86,7 +86,7 @@ export default function Hero() {
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.7, ease: 'easeInOut' }}
+            transition={{ duration: 4.2, ease: 'easeInOut' }}
           />
           <motion.path
             d="M 444 145 C 423 178, 365 211, 376 247 C 387 286, 453 282, 489 243 C 520 209, 498 169, 468 143"
@@ -96,7 +96,7 @@ export default function Hero() {
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.45, delay: 0.35, ease: 'easeInOut' }}
+            transition={{ duration: 5.4, delay: 0.3, ease: 'easeInOut' }}
           />
         </motion.svg>
         <div className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2">
