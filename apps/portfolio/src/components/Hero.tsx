@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Globe } from 'lucide-react';
-import { profile, tech } from '../data';
+import { profile, services, tech } from '../data';
 import { Reveal } from './ui-bits';
 
 function Clock() {
@@ -18,49 +18,92 @@ function Clock() {
 function RotatingBadge() {
   const text = 'web developer - graphic designer - ';
   return (
-    <div className="relative h-28 w-28 shrink-0">
+    <div aria-label="Web Developer and Graphic Designer" className="relative h-32 w-32 shrink-0 rounded-full border border-white/15 bg-neutral-950/90 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md">
       <div className="absolute inset-0 animate-spin-slow">
         {text.split('').map((c, i) => (
-          <span key={i} className="absolute left-1/2 top-0 h-14 origin-bottom text-[10px] font-semibold uppercase" style={{ transform: `translateX(-50%) rotate(${(360 / text.length) * i}deg)` }}>{c}</span>
+          <span key={i} className="absolute left-1/2 top-0 h-16 origin-bottom text-[10px] font-semibold uppercase text-white/85" style={{ transform: `translateX(-50%) rotate(${(360 / text.length) * i}deg)` }}>{c}</span>
         ))}
       </div>
-      <div className="absolute inset-7 grid place-items-center rounded-full bg-primary text-xl text-primary-foreground">✦</div>
+      <div className="absolute inset-9 grid place-items-center rounded-full border border-white/10 bg-primary text-xl text-primary-foreground">✦</div>
     </div>
-  );
-}
-
-function Highlight({ children }: { children: string }) {
-  return (
-    <span className="relative inline-block">
-      <motion.span className="absolute inset-x-0 bottom-1 -z-10 h-[40%] origin-left rounded bg-primary/40" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.6, duration: 0.8 }} />
-      {children}
-    </span>
   );
 }
 
 export default function Hero() {
   return (
-    <section id="home" className="py-16">
-      <div className="mb-12 flex items-center justify-between"><Clock /></div>
+    <section id="home" className="py-12 md:py-16">
       <Reveal>
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-10 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{profile.initials}</div>
           <div><p className="text-sm font-semibold">{profile.name}</p><p className="text-xs text-muted-foreground">{profile.title}</p></div>
+          </div>
+          <Clock />
         </div>
       </Reveal>
       <Reveal delay={0.1}>
-        <h1 className="relative z-0 text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
-          I create <Highlight>digital experiences</Highlight><br /><span className="font-serif-display italic font-normal"><Highlight>&amp; visual stories</Highlight></span> that connect
+        <h1 className="relative z-10 text-[clamp(2.7rem,6.4vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
+          I create <span className="inline-block rounded-full bg-primary px-3 pb-1 text-primary-foreground">digital</span><br />
+          <span className="font-serif-display text-primary italic font-normal">&amp; visual stories</span><br />
+          that connect
         </h1>
       </Reveal>
-      <Reveal delay={0.2} className="mt-12 flex flex-wrap items-end justify-between gap-8">
-        <div className="flex flex-wrap gap-x-12 gap-y-5">
-          <div><p className="font-serif-display text-3xl leading-none tracking-tight">{profile.location}</p><p className="mt-2 text-sm text-muted-foreground">Based in</p></div>
-          <div><p className="font-serif-display text-3xl leading-none tracking-tight">Web &amp; Media</p><p className="mt-2 text-sm text-muted-foreground">Creative focus</p></div>
+      <div className="relative mx-auto mt-2 h-56 max-w-[760px] md:-mt-2 md:h-72">
+        <motion.svg
+          viewBox="0 0 720 300"
+          preserveAspectRatio="xMidYMid meet"
+          className="absolute inset-0 h-full w-full overflow-visible"
+          role="img"
+          aria-label="Abstract green ribbon"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          style={{ filter: 'drop-shadow(0 18px 24px rgba(0,0,0,0.24))' }}
+        >
+          <defs>
+            <linearGradient id="hero-ribbon-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(var(--primary) / 0.12)" />
+              <stop offset="36%" stopColor="hsl(var(--primary))" />
+              <stop offset="68%" stopColor="hsl(var(--primary) / 0.82)" />
+              <stop offset="100%" stopColor="hsl(var(--primary) / 0.08)" />
+            </linearGradient>
+          </defs>
+          <motion.path
+            d="M 20 142 C 132 191, 199 82, 326 105 C 385 116, 418 151, 482 143 C 563 133, 618 155, 700 127"
+            fill="none"
+            stroke="url(#hero-ribbon-gradient)"
+            strokeWidth="42"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.7, ease: 'easeInOut' }}
+          />
+          <motion.path
+            d="M 444 145 C 423 178, 365 211, 376 247 C 387 286, 453 282, 489 243 C 520 209, 498 169, 468 143"
+            fill="none"
+            stroke="url(#hero-ribbon-gradient)"
+            strokeWidth="42"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.45, delay: 0.35, ease: 'easeInOut' }}
+          />
+        </motion.svg>
+        <div className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2">
+          <RotatingBadge />
         </div>
-        <RotatingBadge />
+      </div>
+      <Reveal delay={0.2} className="flex flex-wrap items-end gap-x-12 gap-y-5">
+        <div>
+          <p className="font-serif-display text-4xl leading-none tracking-tight">{String(services.length).padStart(2, '0')}</p>
+          <p className="mt-2 text-sm text-muted-foreground">Creative services</p>
+        </div>
+        <div>
+          <p className="font-serif-display text-4xl leading-none tracking-tight">{String(tech.length).padStart(2, '0')}</p>
+          <p className="mt-2 text-sm text-muted-foreground">Tools in my stack</p>
+        </div>
       </Reveal>
-      <p className="mt-12 flex items-center gap-2 text-sm text-muted-foreground"><Globe className="h-4 w-4" /> {profile.location} · {profile.username}</p>
+      <p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground"><Globe className="h-4 w-4" /> {profile.location} · Web &amp; Media</p>
       <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-10 py-3">
           {[...tech, ...tech].map((t, i) => (
