@@ -20,8 +20,8 @@ function Home() {
   const [activeWorkProject, setActiveWorkProject] = useState<Project | null>(null);
 
   return (
-    <div className="mx-auto max-w-[1320px] px-5 lg:pr-24">
-      <div className="grid gap-10 lg:grid-cols-[380px_1fr] xl:gap-16">
+    <div className="mx-auto max-w-[1320px] px-5 lg:pr-24 2xl:-translate-x-24">
+      <div className="grid gap-10 lg:grid-cols-[380px_1fr] xl:gap-56">
         <div className="pt-20 lg:sticky lg:top-6 lg:h-fit lg:pt-6"><ProfileCard project={activeWorkProject} /></div>
         <main className="min-w-0">
           <Hero /><About /><Experience /><Work onActiveProject={setActiveWorkProject} /><Services /><Tech /><Testimonials /><Contact /><Footer />
