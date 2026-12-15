@@ -31,9 +31,24 @@ jobs:
         run: npm ci
 
       - name: Build portfolio
-        env:
-          VITE_BASE_PATH: /portfolio/
         run: npm run build --workspace=@project/portfolio
+        env:
+          VITE_BASE_PATH: /
+
+      - name: Verify root-based production assets
+        shell: bash
+        run: |
+          test -s apps/portfolio/dist/index.html
+          if grep -q '/portfolio/assets/' apps/portfolio/dist/index.html; then
+            echo 'Production HTML contains an incorrect /portfolio/ asset path.'
+            exit 1
+          fi
+          grep -Eq 'src="/assets/[^\"]+\.js"' apps/portfolio/dist/index.html
+          grep -Eq 'href="/assets/[^\"]+\.css"' apps/portfolio/dist/index.html
+          test -d apps/portfolio/dist/assets
+
+      - name: Add custom domain
+        run: cp CNAME apps/portfolio/dist/CNAME
 
       - name: Add single-page app fallback
         run: cp apps/portfolio/dist/index.html apps/portfolio/dist/404.html

@@ -48,7 +48,9 @@ const deps = new Set([
 // https://vite.dev/config/
 const __ziteFlowId = (() => { try { return JSON.parse(readFileSync(path.resolve(__dirname, 'zite.config.json'), 'utf-8')).id ?? ''; } catch { return ''; } })();
 export default defineConfig(({ command }) => ({
-  base: process.env.VITE_BASE_PATH || '/',
+  // The custom domain serves production from its root; keep any optional
+  // subpath override limited to local development.
+  base: command === 'build' ? '/' : (process.env.VITE_BASE_PATH || '/'),
   define: { 'import.meta.env.VITE_ZITE_FLOW_ID': JSON.stringify(__ziteFlowId), },
   build: { target: 'esnext', sourcemap: false, reportCompressedSize: false },
   server: {
