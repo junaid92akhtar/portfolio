@@ -70,7 +70,7 @@ export function Contact() {
     setErrors({});
 
     const message = [
-      'Hi Junaid, I want to make a poster. Can you help me?',
+      'Hi Junaid, I would like to hire you or get help with a project.',
       '',
       `Name: ${r.data.name}`,
       `Email: ${r.data.email}`,
